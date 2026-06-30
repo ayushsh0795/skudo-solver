@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku Solver</title>
+
+  <!-- Bootstrap for quick styling -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      color: #000;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #212529;
+    }
+
+    /* Sudoku Grid Styling */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(9, 40px);
+      grid-template-rows: repeat(9, 40px);
+      gap: 0;
+      border: 2px solid #000;
+      margin-bottom: 20px;
+    }
+
+    .grid input[type="text"] {
+      width: 40px;
+      height: 40px;
+      text-align: center;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      color: #000;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .grid input:focus {
+      background-color: #e2e3e5;
+    }
+
+    .grid input.invalid {
+      background-color: #f8d7da;
+    }
+
+    /* Thick borders for 3x3 boxes */
+    .grid input:nth-child(3n) {
+      border-right: 2px solid #000;
+    }
+
+    .grid input:nth-child(n+19):nth-child(-n+27),
+    .grid input:nth-child(n+46):nth-child(-n+54) {
+      border-bottom: 2px solid #000;
+    }
+
+    /* Button layout */
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sudoku Solver</h1>
+
+  <!-- Sudoku Grid -->
+  <div class="grid" id="sudoku-grid">
+    <!-- Cells will be added via JavaScript -->
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="buttons">
+    <button id="solve" class="btn btn-primary">Solve</button>
+    <button id="load-example" class="btn btn-secondary">Load Example</button>
+    <button id="clear" class="btn btn-danger">Clear</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
